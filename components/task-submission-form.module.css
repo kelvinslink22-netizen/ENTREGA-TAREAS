@@ -1,0 +1,470 @@
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 5px #7f5af0);
+  }
+  to {
+    filter: drop-shadow(0 0 20px #00c2ff);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shine {
+  100% {
+    left: 120%;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== WRAPPER ===== */
+.wrapper {
+  max-width: 1400px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  align-items: center;
+  min-height: 95vh;
+  animation: fadeIn 0.8s ease;
+}
+
+/* ===== INFO SECTION ===== */
+.info {
+  animation: fadeInLeft 1s ease;
+}
+
+.info h1 {
+  font-size: 72px;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  color: white;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.info h1 span {
+  background: linear-gradient(120deg, #00c2ff, #7f5af0, #ff4ecd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: glow 3s infinite alternate;
+  font-weight: 800;
+}
+
+.info p {
+  font-size: 18px;
+  opacity: 0.85;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* ===== FORM BOX ===== */
+.formularioBox {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(40px);
+  border-radius: 40px;
+  padding: 50px;
+  box-shadow: 0 30px 80px rgba(0, 194, 255, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  transition: 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+  animation: fadeInRight 1s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.formularioBox:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 40px 100px rgba(0, 194, 255, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== LOGO ===== */
+.logo {
+  width: 120px;
+  height: 120px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #7f5af0 0%, #00c2ff 100%);
+  margin-bottom: 30px;
+  box-shadow: 0 20px 50px rgba(127, 90, 240, 0.4),
+    0 0 50px rgba(0, 194, 255, 0.2);
+  animation: float 3.5s infinite ease-in-out;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo i {
+  font-size: 55px;
+  color: white;
+}
+
+/* ===== FORM GROUPS ===== */
+.formGroup {
+  margin-bottom: 22px;
+  animation: slideUp 0.6s ease;
+}
+
+.formGroup label {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.inputBox {
+  position: relative;
+}
+
+.inputBox i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #00c2ff;
+  pointer-events: none;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  font-size: 15px;
+  transition: 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a1a2e;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+.input:focus {
+  border-color: #7f5af0;
+  box-shadow: 0 0 0 3px rgba(127, 90, 240, 0.15),
+    0 10px 30px rgba(127, 90, 240, 0.3);
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+}
+
+.input::placeholder {
+  color: rgba(26, 26, 46, 0.3);
+}
+
+.select {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  font-size: 15px;
+  transition: 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a1a2e;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+}
+
+.select:focus {
+  border-color: #7f5af0;
+  box-shadow: 0 0 0 3px rgba(127, 90, 240, 0.15),
+    0 10px 30px rgba(127, 90, 240, 0.3);
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+}
+
+/* ===== ROW LAYOUT ===== */
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* ===== BUTTON ===== */
+.button {
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #7f5af0 0%, #00c2ff 50%, #ff4ecd 100%);
+  cursor: pointer;
+  transition: 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 10px 30px rgba(127, 90, 240, 0.3);
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: skewX(-25deg);
+}
+
+.button:hover::before {
+  animation: shine 0.7s;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(127, 90, 240, 0.4),
+    0 0 20px rgba(0, 194, 255, 0.2);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== MESSAGE ===== */
+.mensaje {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ===== LOADER ===== */
+.loaderContainer {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 25, 0.75);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s;
+}
+
+.loaderContainer.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.loaderCircle {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.1);
+  border-top: 6px solid #00c2ff;
+  border-right: 6px solid #7f5af0;
+  animation: spin 1s linear infinite;
+  position: absolute;
+  box-shadow: 0 0 30px rgba(0, 194, 255, 0.5),
+    0 0 60px rgba(127, 90, 240, 0.3);
+}
+
+.loaderContent {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+  animation: pulse 2s infinite;
+}
+
+.loaderContent i {
+  font-size: 60px;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #00c2ff, #7f5af0, #ff4ecd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.loaderContent h3 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.loaderContent p {
+  opacity: 0.85;
+  font-size: 15px;
+  color: white;
+}
+
+/* ===== MESSAGE ===== */
+.mensaje {
+  margin-top: 20px;
+  padding: 14px 18px;
+  text-align: center;
+  font-weight: 600;
+  border-radius: 12px;
+  animation: slideUp 0.4s ease;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    text-align: center;
+  }
+
+  .info {
+    animation: fadeIn 1s ease;
+  }
+
+  .info h1 {
+    font-size: 52px;
+  }
+
+  .formularioBox {
+    animation: fadeIn 1.2s ease;
+  }
+
+  .fila {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 20px;
+    gap: 40px;
+    min-height: 100vh;
+  }
+
+  .info h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+  }
+
+  .info p {
+    font-size: 16px;
+  }
+
+  .formularioBox {
+    padding: 35px;
+    border-radius: 30px;
+  }
+
+  .logo {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 20px;
+  }
+
+  .logo i {
+    font-size: 42px;
+  }
+
+  .formGroup label {
+    font-size: 13px;
+  }
+
+  .input,
+  .select {
+    padding: 12px 14px 12px 42px;
+    font-size: 14px;
+  }
+
+  .button {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  .fila {
+    gap: 12px;
+  }
+}
